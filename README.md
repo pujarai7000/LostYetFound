@@ -10,4 +10,4 @@ LostYetFound is a mobile application designed for schools, colleges, and univers
 
 
 ## Application Design
-![Navigation Diagram](C:\Users\pujar\OneDrive\Pictures\Documents\LostYetFound\LostYetFound\docs\mermaid-diagram.png)
+![Navigation Diagram](docs\mermaid-diagram.png)
