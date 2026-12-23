@@ -7,6 +7,11 @@ LostYetFound is a mobile application designed for schools, colleges, and univers
 - Developed the homepage with two main navigation buttons.
 - Created separate screens for posting and browsing found items.
 - Implemented stack navigation using Expo Router.
+- Developed a found-item submission form with item name, description, and location fields.
+- Implemented state management using React's useState hook.
+- Added form validation to prevent empty submissions.
+- Implemented conditional rendering to display validation errors.
+- Implemented automatic form resetting after valid submission.
 
 
 ## Application Design
