@@ -1,19 +1,43 @@
 import { View, Text,TextInput ,Pressable} from 'react-native';
 import { useState } from 'react';
+import { useItems } from '../context/ItemsContext';
+import type { FoundItem } from '../context/ItemsContext';
+
+
+
 export default function PostScreen() {
   const [itemName, setItemName] = useState('');
   const[description,setDescription]=useState('');
   const[location,setLocation]=useState('');
   const [error, setError] = useState('');
+  const [success,setSuccess]=useState('');
+ 
+  const { items, addItem } = useItems();
+
     const handleSubmit = () => {
       if (itemName.trim() === '' || description.trim() === '' || location.trim() === '') {
-        setError("Please fill in all fields before submitting.")}
+        setError("Please fill in all fields before submitting.")
+        setSuccess('');
+      }
       else{
         setError('');
-        console.log("Item Name:", itemName, "Description:", description, "Location:", location);
+        setSuccess('Form submitted successfully!');
+
+        const foundItem ={
+          name : itemName,
+          description : description ,
+          location : location
+        }
+        
+        addItem(foundItem);
+        
+        console.log(foundItem);
+
+
         setItemName('');
         setDescription('');
         setLocation('');
+       
 
       }
       
@@ -42,7 +66,18 @@ export default function PostScreen() {
       <Text style={{ color: 'red', fontSize: 14, marginTop: 10 }}>
       {error}
       </Text>
-)}
+      )}
+
+      {success !== '' && (
+        <Text style={{ color: 'green', fontSize: 14, marginTop: 10 }}>
+          {success}
+        </Text>
+      )}
+    
+     <Text>
+     Total items submitted: {items.length}
+     </Text>
+
       <Pressable style={{backgroundColor:'blue',padding:15,marginTop:20,borderRadius:10}}
        onPress={handleSubmit}
       >
