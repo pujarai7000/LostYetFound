@@ -1,10 +1,12 @@
-import { View, Text, FlatList, TextInput } from 'react-native';
+import { View, Text, FlatList, TextInput, Pressable } from 'react-native';
 import { useItems } from '../context/ItemsContext';
 import { useState } from 'react';
+import { useRouter } from 'expo-router';
 
 export default function BrowseScreen() {
     const { items } = useItems();
     const [searchQuery, setSearchQuery] = useState('');
+    const router = useRouter();
 
     // Filter items based on search input
     const filteredItems = items.filter(item =>
@@ -41,7 +43,6 @@ export default function BrowseScreen() {
                 data={filteredItems}
                 keyExtractor={(item) => item.id}
 
-                // NEW: Handle empty search results
                 ListEmptyComponent={
                     <Text style={{ color: 'gray', marginTop: 20 }}>
                         No matching items found.
@@ -49,14 +50,25 @@ export default function BrowseScreen() {
                 }
 
                 renderItem={({ item }) => (
-                    <View style={{
-                        backgroundColor: 'white',
-                        padding: 16,
-                        marginVertical: 8,
-                        borderRadius: 12,
-                        borderWidth: 1,
-                        borderColor: '#ddd'
-                    }}>
+                    <Pressable
+                        onPress={() => {
+                            console.log("Clicked item:", item.name);
+                            console.log("Item ID:", item.id);
+
+                            router.push({
+                                pathname: '/item/[id]',
+                                params: { id: item.id }
+                            });
+                        }}
+                        style={{
+                            backgroundColor: 'white',
+                            padding: 16,
+                            marginVertical: 8,
+                            borderRadius: 12,
+                            borderWidth: 1,
+                            borderColor: '#ddd'
+                        }}
+                    >
                         <Text style={{
                             fontSize: 20,
                             fontWeight: 'bold',
@@ -71,7 +83,7 @@ export default function BrowseScreen() {
                             color: 'black',
                             marginBottom: 8
                         }}>
-                            {item.description}
+                            Description: {item.description}
                         </Text>
 
                         <Text style={{
@@ -81,7 +93,7 @@ export default function BrowseScreen() {
                         }}>
                             Location: {item.location}
                         </Text>
-                    </View>
+                    </Pressable>
                 )}
             />
         </View>
