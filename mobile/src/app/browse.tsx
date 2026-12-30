@@ -1,24 +1,86 @@
-import { View, Text, FlatList } from 'react-native';
+import { View, Text, FlatList, TextInput } from 'react-native';
 import { useItems } from '../context/ItemsContext';
+import { useState } from 'react';
 
 export default function BrowseScreen() {
     const { items } = useItems();
+    const [searchQuery, setSearchQuery] = useState('');
+
+    // Filter items based on search input
+    const filteredItems = items.filter(item =>
+        item.name.toLowerCase().includes(searchQuery.toLowerCase().trim())
+    );
 
     return (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <View style={{
+            flex: 1,
+            justifyContent: 'center',
+            alignItems: 'center'
+        }}>
             <Text style={{ fontSize: 24, fontWeight: 'bold' }}>
                 Browse Found Items
             </Text>
 
             <Text>Total found items: {items.length}</Text>
 
+            <TextInput
+                placeholder="Search found items..."
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+                style={{
+                    borderWidth: 1,
+                    borderColor: 'gray',
+                    borderRadius: 8,
+                    padding: 12,
+                    width: '80%',
+                    marginVertical: 15
+                }}
+            />
+
             <FlatList
-                data={items}
+                data={filteredItems}
+                keyExtractor={(item) => item.id}
+
+                // NEW: Handle empty search results
+                ListEmptyComponent={
+                    <Text style={{ color: 'gray', marginTop: 20 }}>
+                        No matching items found.
+                    </Text>
+                }
+
                 renderItem={({ item }) => (
-                    <View>
-                        <Text>{item.name}</Text>
-                        <Text>{item.description}</Text>
-                        <Text>{item.location}</Text>
+                    <View style={{
+                        backgroundColor: 'white',
+                        padding: 16,
+                        marginVertical: 8,
+                        borderRadius: 12,
+                        borderWidth: 1,
+                        borderColor: '#ddd'
+                    }}>
+                        <Text style={{
+                            fontSize: 20,
+                            fontWeight: 'bold',
+                            color: 'blue',
+                            marginBottom: 5
+                        }}>
+                            {item.name}
+                        </Text>
+
+                        <Text style={{
+                            fontSize: 16,
+                            color: 'black',
+                            marginBottom: 8
+                        }}>
+                            {item.description}
+                        </Text>
+
+                        <Text style={{
+                            fontSize: 14,
+                            color: 'gray',
+                            marginBottom: 10
+                        }}>
+                            Location: {item.location}
+                        </Text>
                     </View>
                 )}
             />
