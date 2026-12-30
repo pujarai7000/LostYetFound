@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 
 
 export type FoundItem = {
+    id:string;
     name: string;
     description: string;
     location: string;

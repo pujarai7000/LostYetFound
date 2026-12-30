@@ -24,6 +24,7 @@ export default function PostScreen() {
         setSuccess('Form submitted successfully!');
 
         const foundItem ={
+          id:Date.now().toString(),
           name : itemName,
           description : description ,
           location : location
