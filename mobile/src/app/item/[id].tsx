@@ -1,4 +1,4 @@
-import { View, Text } from 'react-native';
+import { View, Text,Image } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useItems } from '../../context/ItemsContext';
 
@@ -7,6 +7,7 @@ export default function ItemDetailsScreen() {
     const { items } = useItems();
 
     const selectedItem = items.find(item => item.id === id);
+    
 
 
    
@@ -21,6 +22,18 @@ export default function ItemDetailsScreen() {
 
     return (
         <View style={{ flex: 1, padding: 20 }}>
+            {selectedItem.imageUri && (
+        <Image
+        source={{ uri: selectedItem.imageUri }}
+        style={{
+            width: '100%',
+            height: 280,
+            borderRadius: 12,
+            marginBottom: 20
+        }}
+        resizeMode="contain"
+    />
+)}
             <Text style={{ fontSize: 24, fontWeight: 'bold' }}>
                 {selectedItem.name}
             </Text>

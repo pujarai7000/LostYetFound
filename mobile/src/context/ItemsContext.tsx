@@ -8,6 +8,7 @@ export type FoundItem = {
     name: string;
     description: string;
     location: string;
+    imageUri: string | null;
 };   
 
 type ItemsContextType = {

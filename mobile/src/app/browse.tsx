@@ -1,4 +1,4 @@
-import { View, Text, FlatList, TextInput, Pressable } from 'react-native';
+import { View, Text, FlatList, TextInput, Pressable, Image } from 'react-native';
 import { useItems } from '../context/ItemsContext';
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
@@ -52,9 +52,6 @@ export default function BrowseScreen() {
                 renderItem={({ item }) => (
                     <Pressable
                         onPress={() => {
-                            console.log("Clicked item:", item.name);
-                            console.log("Item ID:", item.id);
-
                             router.push({
                                 pathname: '/item/[id]',
                                 params: { id: item.id }
@@ -69,6 +66,21 @@ export default function BrowseScreen() {
                             borderColor: '#ddd'
                         }}
                     >
+
+                        {/* NEW: Display the submitted image */}
+                        {item.imageUri !== null && (
+                            <Image
+                                source={{ uri: item.imageUri }}
+                                style={{
+                                    width: 220,
+                                    height: 160,
+                                    borderRadius: 10,
+                                    marginBottom: 12
+                                }}
+                                resizeMode="cover"
+                            />
+                        )}
+
                         <Text style={{
                             fontSize: 20,
                             fontWeight: 'bold',
